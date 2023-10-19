@@ -14,12 +14,12 @@ The text used when referring to this kit in a displaying context. Defaults to th
 > "display_name": "Example Kit"
 > ```
 ### Permission
-Define the permission required to claim this kit. Not defined or empty string will disable the permission requirement.
+Set the permission required to claim this kit. Not defined or empty string will disable the permission requirement.
 > ```json
 > "permission": "example.kit.example_kit"
 > ```
 ### Cooldown
-The time in seconds that the kit should be on cooldown for after claiming. Not defined or a value of 0 or less will disable the cooldown requirement.
+The time in seconds that the kit should be on cooldown after claiming. Not defined or a value of 0 or less will disable the cooldown requirement.
 > ```json
 > "cooldown": 30
 > ```
@@ -29,29 +29,20 @@ The maximum amount of times that this kit can be used per player. Not defined or
 > "max_uses": 1
 > ```
 ### On Join
-If enabled, an attempt to claim the kit for the user will happen on join, though the player must pass cooldown, permission, etc. requirements to receive the kit still. Defaults to false if not defined.
+If enabled, an attempt to claim the kit for the user will happen on join, though the player must pass cooldown, permission, etc. requirements to receive the kit. Defaults to false if not defined.
 > ```json
 > "on_join": true
 > ```
 ### Notifications
-If disabled, the claim and requirement related messages will not be displayed. Most useful if you want to define custom actions. Defaults to true if not defined.
+If disabled, the claim and requirement-related messages will not be displayed. It is most useful if you want to define custom actions. Defaults to true if not defined.
 > ```json
 > "notificaitons": true
 > ```
 ### Actions
-Define sets of actions that are executed depending on the context. Each action can have [Requirements](#requirement) defined that must also succeed before each actions is executed. See [Actions](#actions) for more information.
+Define sets of actions that are executed depending on the context. Each action can have [Requirements](#requirement) defined that must also succeed before each action is executed. See [Actions](#actions) for more information.
 > ```json
-> "close_actions": {
->   "action_1": {
->     "type": "COMMAND_CONSOLE",
->     "click": "ANY",
->     "commands": ["give %player% diamond_sword 1"]
->   },
->   "action_2": {
->     "type": "MESSAGE",
->     "click": "ANY",
->     "message": ["<red>Sad to see you go. Take this for the road!"]
->   }
+> "actions": {
+>
 > }
 ### Requirements
 Define requirements that must be met before a kit can be claimed. Optionally, [Actions](#actions) can be defined to execute when the requirements have failed or succeeded. See [Requirements](#requirements) for more information on requirements.
@@ -82,56 +73,13 @@ Define requirements that must be met before a kit can be claimed. Optionally, [A
 Items define what the kit contains.
 ```json
 {
-  "title": "<dark_gray>Example GUI",
-  "size": 3,
-  "items": {
-    "item_1": {
-      "item": "minecraft:diamond_sword",
-      "slots": [0],
-      "count": 1,
-      "name": "<blue><b>Example Sword",
-      "lore": ["<gray><italic>Example lore!"],
-      "nbt": {
-        "Enchantments": [
-          {
-            "lvl": 3,
-            "id": "minecraft:unbreaking"
-          }
-        ],
-        "HideFlags": 1
-      },
-      "priority": 1,
-      "view_requirements": {
-        "requirement_1": {
-          "type": "PERMISSION",
-          "permission": "test.permission"
-        }
-      },
-      "actions": {
-        "action_1": {
-          "type": "COMMAND_CONSOLE",
-          "click": "ANY",
-          "commands": ["give %player% diamond_sword 1"]
-        },
-        "action_2": {
-          "type": "MESSAGE",
-          "click": "ANY",
-          "message": ["<blue>You have received the Example Sword!"]
-        }
-      }
-    }
-  }
+
 }
 ```
 ### Item (required)
 An item identifier (combination of `modid:itemid`). This can be any item, vanilla or modded. Unknown item stacks will default to `minecraft:air`.
 > ```json
 > "item": "minecraft:stone"
-> ```
-### Slots
-A list of slots that this item will be inserted into. This value should be between `0` and the (`size` * 9) - 1. EX: if `"size: 3"`, then between `0` and `26`. Defaults to an empty list if not provided.
-> ```json
-> "slots": [0, 1, 7, 8]
 > ```
 ### Amount
 The amount of this item that should be displayed in each slot. Defaults to 1 if not provided.
@@ -164,50 +112,7 @@ An NBT Compound that is set onto the item. This follows the same formatting as a
 >   "HideFlags": 1
 > }
 > ```
-### Priority
-The priority of this item to the defined slots compared to other items. The closer to 0, the higher the priority. Useful in combination with [View Requirements](#view-requirements) to display different items using conditionals. Defaults to 0 if not provided.
-> ```json
-> "priority": 10
-> ```
-### View Requirements
-Define when an item is allowed to be displayed using conditionals. All listed requirements must be met in order for the item to be displayed. Useful in combination with [Priority](#priority) to display different items using conditionals. Optionally, [Actions](#actions) can be defined to execute when the requirements have failed or succeeded. See [Requirements](#requirements) for more information on requirements.
-> ```json
-> "view_requirements": {
->   "requirements": {
->     "click_requirement_1": {
->       "type": "PERMISSION",
->       "permission": "test.permission"
->     }
->   },
->   "deny_actions": {
->     "deny_action_1": {
->       "type": "MESSAGE",
->       "message": ["<red>You do not have permission!"]
->     }
->   },
->   "success_actions": {
->     "success_action_1": {
->       "type": "MESSAGE",
->       "message": ["<green>You do have permission!"]
->     }
->   }
-> },
-> ```
-### Actions
-A list of Actions that are executed when the item is clicked on. The [Click Type](#click-types) must be correct and any [Click Requirements](#click-requirements-item-actions-only) defined must succeed before the actions are executed. See [Actions](#actions) for more information.
-> ```json
-> "actions": {
->   "action_1": {
->     "type": "COMMAND_CONSOLE",
->     "click": "ANY",
->     "commands": ["give %player% diamond_sword 1"]
->   },
->   "action_2": {
->     "type": "MESSAGE",
->     "click": "ANY",
->     "message": ["<blue>You have received the Example Sword!"]
->   }
-> }
+
 # Actions
 Actions are a list of well, actions, that are executed either when an item is clicked on (and the Click Type is correct), a GUI is opened/closed, or a Requirement has failed/succeeded, depending on where they are defined. A list of requirements can be defined that will be checked before the action can be ran. Each entry in each actions section must have a unique string identifier. See [Action Types](#action-types) for the types and additonal options. 
 > ```json
