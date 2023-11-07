@@ -250,6 +250,8 @@ Additional options are available depending on the type of action used. See [Acti
 | CURRENCY_DEPOSIT  | Deposit currency from a player's account  | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
 | CURRENCY_WITHDRAW | Withdraw currency from a player's account | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
 | CURRENCY_SET      | Set the balance of a player's account     | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
+| ITEM_GIVE         | Give the player an item                   | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {}</pre><tr></tr> |
+| ITEM_TAKE         | Take an item from the player if possible. Strict will define if NBT needs to be exact | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {},<br>"strict": false</pre><tr></tr> |
 
 
 # Requirements
@@ -314,9 +316,13 @@ A MAP of actions that are performed when all requirements has succeeded. Each en
 ## Requirement Types
 | Identifier      | Description                                   | Options                                                                                    |
 |-----------------|-----------------------------------------------|--------------------------------------------------------------------------------------------|
-| PERMISSION      | Check if the player has a permission          | <pre>"permission": "\<permission.node\>"</pre><tr></tr>                                    |
-| ITEM            | Check if the player has an item               | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {}</pre><tr></tr> |
-| CURRENCY        | Check if the player has an amount of currency | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr>               |
+| PERMISSION      | Check if the player has a permission          | <pre>"permission": "\<permission.node\>"</pre><tr></tr> |
+| ITEM            | Check if the player has an item. Strict will define if NBT needs to be exact | <pre>"item": "\<item identifier\>",<br>"amount": "\<amount\>",<br>"nbt": {},<br>"strict": false</pre><tr></tr> |
+| CURRENCY        | Check if the player has an amount of currency | <pre>"amount": "\<amount\>",<br>"currency": "\<currency_id\>"</pre><tr></tr> |
+| PLACEHOLDER     | An input string will be parsed and checked against an output string. Strict will define if capitalization needs to be exact | <pre>"input": "\<string\>",<br>"output": "\<string\>",<br>"strict": false</pre><tr></tr> |
+| JAVASCRIPT      | An expression string will be parsed and then evaluated by the GraalVM JavaScript engine. The expression should return a boolean value | <pre>"expression": "\<string\>"</pre><tr></tr> |
+| DIMENSION       | Check if the player is in a dimension | <pre>"id": "\<mod:id\>"</pre><tr></tr> |
+| PLAN_PLAYTIME   | Check the player's playtime. Requires the Plan mod. | <pre>"time": "\<seconds\>"</pre><tr></tr> |
 
 ## Comparison Types
 | Identifier | PERMISSION                  | ITEM/CURRENCY                           |
