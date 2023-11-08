@@ -5,16 +5,16 @@ Welcome to the SkiesGUIs wiki! This is still a work in progress and will be upda
 ### Commands and Permissions
 Commands and Permissions can be found [here](https://github.com/PokeSkies/SkiesKits/wiki/Commands-and-Permissions)
 
-## Configurations
+### Configurations
 
-### Main (config.json)
+#### Main (config.json)
 Information on the Main Configuration file can be found [here](https://github.com/PokeSkies/SkiesKits/wiki/Main-Configuration)
 
-### Kits
+#### Kits
 Learn how to configure a Kit in the [Kit Configuration](https://github.com/PokeSkies/SkiesKits/wiki/Kit-Configuration) guide
 
-### Kit Menu (menu.json)
+#### Kit Menu (menu.json)
 Modify the Kits Menu to control what kits players can see in the [Kit Menu](https://github.com/PokeSkies/SkiesKits/wiki/Kit-Menu) guide
 
-## Examples
+### Examples
 Example Kits can be found found [here](https://github.com/PokeSkies/SkiesKits/wiki/Kit-Examples)
