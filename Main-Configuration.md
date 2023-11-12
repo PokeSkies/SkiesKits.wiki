@@ -4,7 +4,7 @@ The guide explains configuring the main `config.json` file for SkiesKits
 >   "debug": false,
 >   "economy": "IMPACTOR",
 >   "storage": {
->     "type": "JSON",
+>     "type": "SQLITE",
 >     "host": "localhost",
 >     "port": 27017,
 >     "database":  "skieskits",
@@ -16,7 +16,8 @@ The guide explains configuring the main `config.json` file for SkiesKits
 >     "kit_received": "<green>You have received the kit %kit_name%!",
 >     "kit_failed_uses": "<red>You cannot claim the kit %kit_name% because you have reached the max uses!",
 >     "kit_failed_cooldown": "<red>You cannot claim the kit %kit_name% because it's still on cooldown for another %kit_cooldown%!",
->     "kit_failed_requirements": "<red>You cannot claim the kit %kit_name% because you have not met the requirements!"
+>     "kit_failed_requirements": "<red>You cannot claim the kit %kit_name% because you have not met the requirements!",
+>     "kit_no_permission": "<red>You cannot claim the kit %kit_name% because you do not have permission!"
 >   }
 > }
 > ```
@@ -45,6 +46,7 @@ Change the player facing messages of SkiesKits. These messages can be disabled p
 >   "kit_received": "<green>You have received the kit %kit_name%!",
 >   "kit_failed_uses": "<red>You cannot claim the kit %kit_name% because you have reached the max uses!",
 >   "kit_failed_cooldown": "<red>You cannot claim the kit %kit_name% because it's still on cooldown for another %kit_cooldown%!",
->   "kit_failed_requirements": "<red>You cannot claim the kit %kit_name% because you have not met the requirements!"
+>   "kit_failed_requirements": "<red>You cannot claim the kit %kit_name% because you have not met the requirements!",
+>   "kit_no_permission": "<red>You cannot claim the kit %kit_name% because you do not have permission!"
 > }
 >```
