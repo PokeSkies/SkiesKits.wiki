@@ -1,4 +1,4 @@
-Welcome to the SkiesGUIs wiki! This is still a work in progress and will be updated over time.
+Welcome to the SkiesKits wiki! This is still a work in progress and will be updated over time.
 
 ***
 
